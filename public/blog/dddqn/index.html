@@ -10,7 +10,7 @@
 <meta name="description" content="A short guide that walks through the understanding and implementing Dueling DDQN.">
 <meta name="author" content="Jasmeet Kaur">
 <link rel="canonical" href="http://localhost:1313/blog/dddqn/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.00ff516d4bd4a300e05c6bab3a2e3851e69b5a7a3a533a8490894812e8f2cded.css" integrity="sha256-AP9RbUvUowDgXGurOi44UeabWno6UzqEkIlIEujyze0=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.a24326e68c6d5dc6032d4718023da3b9481ade38ae569e48c728f935d6d88f74.css" integrity="sha256-okMm5oxtXcYDLUcYAj2juUga3jiuVp5Ixyj5NdbYj3Q=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -102,41 +102,39 @@
 <p>Recently, I needed to implement a Dueling Double Q-learning Agent and
 decided to write a short guide that walks through the concepts, motivation and
 details of this implementation.</p>
-<p>The overall problem is about sequential decision making where an agent
-interacts with an environment with the goal of maximizing expected cumulative reward
+<p><br>The main problem is about sequential decision making where an agent
+interacts with an environment with the goal of maximizing expected discounted cumulative reward
 in the environment. A formal description of this problem (a framework called MDP) includes
 a state space, an action space, a reward function and a transition function of
 the environment. Q-learning is one method that helps achieve part of
-this goal in environments with a discrete action space. The key idea of
+this goal in environments with a discrete action space. The main idea of
 this algorithm is to capture how good it is to be in a state and take a
-particular action. This quantity is called the Q-value. Then, the agent selects an action in a given state that maximizes this
+particular action. Q-value represents this quantity. Then, the agent selects an action in a given state that maximizes this
 value.</p>
-<p>If $Q(s_t, a_t)$ denotes this value for a state-action pair, a general
+<p><br>If $Q(s_t, a_t)$ denotes this value for a state-action pair, a general
 update using Q-learning for a state-action pair, at time t, is given as follows (Eq 6.8
 [1]):
 </p>
-$$Q(s_t, a_t) \leftarrow Q(s_t, a_t) + \alpha \left[ r_{t+1} + \gamma \max_{a'} Q\left(s_{t+1}, a'\right) - Q(s_t, a_t) \right]$$<p>
-Although one selects an action that maximizes the Q-value, using the
+$$Q(s_t, a_t) \leftarrow Q(s_t, a_t) + \alpha \left[ r_{t+1} + \gamma \max_{a'} Q\left(s_{t+1}, a'\right) - Q(s_t, a_t) \right]$$<p><br>Although one selects an action that maximizes the Q-value, using the
 maximum of an estimate for an estimate of the maximum value leads to
 a positive bias. To avoid this problem of maximization bias, another algorithm
 called the Double Q-Learning with two separate Q-tables (in the tabular case) uses the following update for improved stability (Eq 6.10
 [1]):</p>
-$$Q_1(s_t, a_t) \leftarrow Q_1(s_t, a_t) + \alpha \left[ r_{t+1} + \gamma Q_2\left(s_{t+1}, \arg\max_{a} Q_1(s_{t+1}, a)\right) - Q_1(s_t, a_t) \right]$$<p>Q-learning or Double Q-learning are used in the tabular case when the
-environment is small. But as the size of the environment, state space
-and action space increases, function approximators like deep networks
-come in handy to generalize learning over the state and action space. The function
-approximator usually outputs the Q-value of a state-action pair. This value captures
+$$Q_1(s_t, a_t) \leftarrow Q_1(s_t, a_t) + \alpha \left[ r_{t+1} + \gamma Q_2\left(s_{t+1}, \arg\max_{a} Q_1(s_{t+1}, a)\right) - Q_1(s_t, a_t) \right]$$<p><br>Q-learning or Double Q-learning are used in the tabular case when the
+environment is small. However, function approximators like deep networks
+come in handy to generalize learning over the state and action space as the size of the environment, state space and action space increase.
+The function approximator usually outputs the Q-value of a state-action pair. This value captures
 the expected return by learning from a series of episodes of
 environment interactions. Deep Networks help scale learning to large
 MDPs. In this article, I discuss the benefits of using a specific
 architecture called a Dueling Network with Double Deep Q-Learning and show
 its performance for two Atari games.</p>
-<p>For Atari games, the input is processed through a CNN as it consists of frames of visual data. Instead of outputting the Q-value
-for each state and action pair, the output from CNN is split into two
+<p><br>For Atari games, the input is processed through a CNN as it consists of frames of visual data. Instead of outputting the Q-value
+for each state and action pair, the output from CNN has two
 streams. One of these outputs the value of a state, $V(s)$ and the other
 outputs the advantage of taking an action in that state, $A(s,a)$. The
 expected value of this advantage function is zero. This can be included
-by adding this expected value as a regularization to help improve the stability [2].</p>
+by adding this expected value as a normalization to help improve the stability [2].</p>
 $$A(s, a) = Q(s, a) - V(s)$$<p>
 </p>
 $$\mathbf{E}_{a \sim \pi(a|s)}[A(s, a)] = 0$$$$Q(s, a) = V(s) + \left( A(s, a) - \frac{1}{|\mathcal{A}|} \sum_{a'} A(s, a') \right)$$<p>
@@ -152,11 +150,11 @@ by two linear layers with 512 hidden number of units for the Value
 function stream and Q-Value function stream. The results compare
 Double DQN Agent with a Dueling Double DQN Agent over 6 million environment interactions for
 Breakout and Enduro.</p>
-<p>The figures below show a moving average of 100-episode rewards. The choice of these two games is intentional. Dueling does not impact
+<p><br>The figures below show a moving average of 100-episode rewards. The choice of these two games is intentional. Dueling does not impact
 the performance of the agent in Breakout. This is shown in the first figure. The authors of the original paper on
 Dueling Networks [2] point out that the benefit of using dueling
 network compared to using single stream of state-action function increases
-with large action space. More frequent updates using state-action pairs lead
+with large action space. More updates using state-action pairs lead
 to learning better estimates of the value function as compared to learning state-value function.
 Since Enduro has a larger action space, this is evident in the performance of Dueling Double DQN Agent in the second image.</p>
 <p><img loading="lazy" src="breakout.png" alt="Breakout"  />
@@ -168,12 +166,9 @@ Since Enduro has a larger action space, this is evident in the performance of Du
 <li>Sutton, R. S., &amp; Barto, A. G. (2018). Reinforcement learning: An introduction (2nd ed.). MIT Press.</li>
 <li>Wang, Z., Schaul, T., Hessel, M., Van Hasselt, H., Lanctot, M., &amp; De Freitas, N. (2016). Dueling network architectures for deep reinforcement learning. In International Conference on Machine Learning (ICML) (pp. 1995–2003).</li>
 </ol>
-<p><small><i>Note :
-Feel free to reach out if you:</p>
+<p><small><i>Note : Feel free to reach out if you:</p>
 <ol>
 <li>Get stuck implementing the ideas discussed in this article or have any questions.</li>
-<li>Are a student seeking answers to questions related to
-research and reinforcement learning - I will do my best to answer them.</li>
 </ol>
 <p>Use of generative AI: No part of this article was generated
 using generative AI tools.</i> </small></p>
