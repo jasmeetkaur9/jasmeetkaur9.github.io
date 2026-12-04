@@ -4,7 +4,7 @@ date: 2025-08-19
 lastmod: 2025-08-19
 tags: ["Reinforcement Learning", "Research Practice"]
 author: "Jasmeet Kaur"
-description: "A short guide that walks through the understanding and implementing Dueling DDQN."
+description: "A short guide that walks through understanding and implementing Dueling DDQN."
 summary: "Dueling in practice"
 showToc: false
 disableAnchoredHeadings: false

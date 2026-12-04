@@ -5,7 +5,7 @@ lastmod: 2025-05-28
 tags: ["Reinforcement Learning", "PyTorch", "Research Practice"]
 author: "Jasmeet Kaur"
 description: "This article is my account on implementing an reinforcement learning paper."
-summary: "An brief guide to training and experimenting in reinforcement learning."
+summary: "An brief note on training and experimenting in reinforcement learning."
 showToc: false
 disableAnchoredHeadings: false
 ---
