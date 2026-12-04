@@ -27,7 +27,7 @@
       <link>http://localhost:1313/blog/dddqn/</link>
       <pubDate>Tue, 19 Aug 2025 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/blog/dddqn/</guid>
-      <description>A short guide that walks through the understanding and implementing Dueling DDQN.</description>
+      <description>A short guide that walks through understanding and implementing Dueling DDQN.</description>
     </item>
     <item>
       <title>From Paper to Prototype</title>

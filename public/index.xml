@@ -27,7 +27,7 @@
       <link>http://localhost:1313/blog/dddqn/</link>
       <pubDate>Tue, 19 Aug 2025 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/blog/dddqn/</guid>
-      <description>A short guide that walks through the understanding and implementing Dueling DDQN.</description>
+      <description>A short guide that walks through understanding and implementing Dueling DDQN.</description>
     </item>
     <item>
       <title>From Paper to Prototype</title>
@@ -83,22 +83,34 @@
       <link>http://localhost:1313/publications/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/publications/</guid>
-      <description>&lt;h4 id=&#34;publications&#34;&gt;Publications&lt;/h4&gt;
+      <description>&lt;div class=&#34;pub-grid&#34;&gt;
 &lt;div class=&#34;pub-card&#34;&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Entropy-regularized Gradient Estimators for Approximate Bayesian Inference (2025)&lt;/strong&gt;&lt;br&gt;
-&lt;a href=&#34;https://arxiv.org/abs/2503.11964&#34;&gt;📄 Paper (arXiv)&lt;/a&gt; | &lt;a href=&#34;https://sites.google.com/view/abi20241/home&#34;&gt;🔗 Project Page&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
+  &lt;div class=&#34;pub-media&#34;&gt;
+    &lt;img src=&#34;placeholder_img.png&#34; alt=&#34;Entropy&#34;&gt;
+  &lt;/div&gt;
+  &lt;div class=&#34;pub-caption&#34;&gt;
+    &lt;p class=&#34;pub-title&#34;&gt;&lt;a href=&#34;https://arxiv.org/abs/2503.11964&#34;&gt;Entropy-regularized Gradient Estimators for Approximate Bayesian Inference&lt;/a&gt;&lt;/p&gt;
+    &lt;p class=&#34;pub-authors&#34;&gt;&lt;span class=&#34;me&#34;&gt;Jasmeet Kaur&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
 &lt;/div&gt;
 &lt;div class=&#34;pub-card&#34;&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Efficient Budgeted Graph Search (2022)&lt;/strong&gt;&lt;/li&gt;
-&lt;/ul&gt;
+  &lt;div class=&#34;pub-media&#34;&gt;
+    &lt;img src=&#34;placeholder_img.png&#34; alt=&#34;Entropy&#34;&gt;
+  &lt;/div&gt;
+  &lt;div class=&#34;pub-caption&#34;&gt;
+    &lt;p class=&#34;pub-title&#34;&gt;&lt;a href=&#34;https://sites.ualberta.ca/~nathanst/papers/kaur2022bgs.pdf&#34;&gt;Efficient Budgeted Graph Search&lt;/a&gt;&lt;/p&gt;
+    &lt;p class=&#34;pub-authors&#34;&gt;&lt;span class=&#34;me&#34;&gt;Jasmeet Kaur&lt;/span&gt;, Nathan Sturtevant&lt;/p&gt;
+  &lt;/div&gt;
 &lt;/div&gt;
 &lt;div class=&#34;pub-card&#34;&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Speeding Up Search-Based Motion Planning using Expansion Delay Heuristics (2021)&lt;/strong&gt;&lt;/li&gt;
-&lt;/ul&gt;
+  &lt;div class=&#34;pub-media&#34;&gt;
+    &lt;img src=&#34;placeholder_img.png&#34; alt=&#34;Entropy&#34;&gt;
+  &lt;/div&gt;
+  &lt;div class=&#34;pub-caption&#34;&gt;
+    &lt;p class=&#34;pub-title&#34;&gt;&lt;a href=&#34;https://sites.ualberta.ca/~nathanst/papers/kaur2022bgs.pdf&#34;&gt;Speeding Up Search-Based Motion Planning using Expansion Delay Heuristics&lt;/a&gt;&lt;/p&gt;
+    &lt;p class=&#34;pub-authors&#34;&gt;&lt;span class=&#34;me&#34;&gt;Jasmeet Kaur&lt;/span&gt;, Ishani Chatterjee, Maxim Likhachev&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
 &lt;/div&gt;</description>
     </item>
     <item>
